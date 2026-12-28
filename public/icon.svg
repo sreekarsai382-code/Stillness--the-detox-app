@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Stillness app icon">
+  <defs>
+    <linearGradient id="stillness-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1B17" />
+      <stop offset="55%" stop-color="#153B30" />
+      <stop offset="100%" stop-color="#1E5E4B" />
+    </linearGradient>
+    <radialGradient id="stillness-glow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#89C2AE" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#89C2AE" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="stillness-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#89C2AE" />
+      <stop offset="50%" stop-color="#F2F7F5" />
+      <stop offset="100%" stop-color="#89C2AE" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#stillness-bg)" />
+  <circle cx="256" cy="232" r="220" fill="url(#stillness-glow)" />
+
+  <!-- Outer breath halo -->
+  <circle
+    cx="256"
+    cy="242"
+    r="138"
+    fill="none"
+    stroke="#89C2AE"
+    stroke-opacity="0.34"
+    stroke-width="10"
+  />
+
+  <!-- Stillness pearl resting above horizon -->
+  <circle cx="256" cy="184" r="32" fill="#F4F7F5" />
+
+  <!-- Calm exhale horizon wave -->
+  <path
+    d="M 106 286 Q 256 226 406 286"
+    fill="none"
+    stroke="url(#stillness-wave)"
+    stroke-width="18"
+    stroke-linecap="round"
+  />
+
+  <!-- Grounding echo arc -->
+  <path
+    d="M 158 334 Q 256 296 354 334"
+    fill="none"
+    stroke="#89C2AE"
+    stroke-opacity="0.78"
+    stroke-width="12"
+    stroke-linecap="round"
+  />
+</svg>

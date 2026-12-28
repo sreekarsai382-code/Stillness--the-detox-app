@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutId="shortcut_focus"
+        android:shortcutLongLabel="@string/shortcut_focus_long"
+        android:shortcutShortLabel="@string/shortcut_focus_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.stillness.detox.MainActivity"
+            android:targetPackage="com.stillness.detox">
+            <extra android:name="launch_action" android:value="focus" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutId="shortcut_breath"
+        android:shortcutLongLabel="@string/shortcut_breath_long"
+        android:shortcutShortLabel="@string/shortcut_breath_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.stillness.detox.MainActivity"
+            android:targetPackage="com.stillness.detox">
+            <extra android:name="launch_action" android:value="breathing" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher_round"
+        android:shortcutId="shortcut_urge"
+        android:shortcutLongLabel="@string/shortcut_urge_long"
+        android:shortcutShortLabel="@string/shortcut_urge_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.stillness.detox.MainActivity"
+            android:targetPackage="com.stillness.detox">
+            <extra android:name="launch_action" android:value="urge" />
+        </intent>
+    </shortcut>
+</shortcuts>

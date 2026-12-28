@@ -1,0 +1,146 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserAccount(data) {
+      return data.keys().hasAll(['uid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoUrl', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid.size() <= 128
+        && data.uid == request.auth.uid
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDetoxWorkspace(data) {
+      return data.keys().hasAll(['ownerId', 'dailyGoalMinutes', 'streakDays', 'theme', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId',
+          'dailyGoalMinutes',
+          'streakDays',
+          'graceDaysRemaining',
+          'theme',
+          'apps',
+          'domains',
+          'schedules',
+          'friction',
+          'bedtime',
+          'sessions',
+          'intercepts',
+          'dailySeries',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() <= 128
+        && data.ownerId == request.auth.uid
+        && data.dailyGoalMinutes is int
+        && data.dailyGoalMinutes >= 15
+        && data.dailyGoalMinutes <= 720
+        && data.streakDays is int
+        && data.streakDays >= 0
+        && data.streakDays <= 36500
+        && (!('graceDaysRemaining' in data) || (data.graceDaysRemaining is int && data.graceDaysRemaining >= 0 && data.graceDaysRemaining <= 30))
+        && data.theme is string
+        && data.theme in ['light', 'dark']
+        && (!('apps' in data) || (data.apps is list && data.apps.size() <= 50 && (data.apps.size() == 0 || data.apps[0] is map)))
+        && (!('domains' in data) || (data.domains is list && data.domains.size() <= 50 && (data.domains.size() == 0 || data.domains[0] is map)))
+        && (!('schedules' in data) || (data.schedules is list && data.schedules.size() <= 25 && (data.schedules.size() == 0 || data.schedules[0] is map)))
+        && (!('friction' in data) || data.friction is map)
+        && (!('bedtime' in data) || data.bedtime is map)
+        && (!('sessions' in data) || (data.sessions is list && data.sessions.size() <= 50 && (data.sessions.size() == 0 || data.sessions[0] is map)))
+        && (!('intercepts' in data) || (data.intercepts is list && data.intercepts.size() <= 60 && (data.intercepts.size() == 0 || data.intercepts[0] is map)))
+        && (!('dailySeries' in data) || (data.dailySeries is list && data.dailySeries.size() <= 14 && (data.dailySeries.size() == 0 || data.dailySeries[0] is map)))
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserAccount(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserAccount(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoUrl', 'updatedAt']);
+      allow delete: if false;
+
+      match /workspace/{workspaceId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(workspaceId);
+        allow list: if false;
+        allow create: if isOwner(userId)
+          && isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(workspaceId)
+          && isValidDetoxWorkspace(incoming())
+          && incoming().ownerId == userId
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isOwner(userId)
+          && isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(workspaceId)
+          && isValidDetoxWorkspace(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'dailyGoalMinutes',
+            'streakDays',
+            'graceDaysRemaining',
+            'theme',
+            'apps',
+            'domains',
+            'schedules',
+            'friction',
+            'bedtime',
+            'sessions',
+            'intercepts',
+            'dailySeries',
+            'updatedAt'
+          ]);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(workspaceId);
+      }
+    }
+  }
+}

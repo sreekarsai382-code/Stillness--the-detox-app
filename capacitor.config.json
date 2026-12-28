@@ -1,0 +1,14 @@
+{
+  "appId": "com.stillness.detox",
+  "appName": "Stillness",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0B0F0E",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

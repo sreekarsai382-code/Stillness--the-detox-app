@@ -1,0 +1,6 @@
+{
+  "name": "Stillness — Digital Detox & App Blocking Hub",
+  "description": "Native Kotlin & Jetpack Compose Android SDK edition (migrated from web/Capacitor v1) with native AccessibilityService app blocking, AudioTrack breath soundscapes, Google Sign-In Firestore sync, and companion web preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

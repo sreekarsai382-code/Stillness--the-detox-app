@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Stillness</string>
+    <string name="title_activity_main">Stillness</string>
+    <string name="package_name">com.stillness.detox</string>
+    <string name="accessibility_service_description">Detects when a shielded distracting app opens so Stillness can present a mindful breathing pause or strict lock screen. Stillness never reads passwords, messages, or screen text.</string>
+    <string name="shortcut_focus_short">Focus</string>
+    <string name="shortcut_focus_long">Start Focus Sanctuary</string>
+    <string name="shortcut_breath_short">Breathe</string>
+    <string name="shortcut_breath_long">4-7-8 Breathing Ritual</string>
+    <string name="shortcut_urge_short">Urge Wave</string>
+    <string name="shortcut_urge_long">90s Urge Surfing</string>
+</resources>
